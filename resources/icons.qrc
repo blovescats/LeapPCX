@@ -1,0 +1,10 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/icons">
+        <!-- Put a 256x256 (or multi-size) PNG here.
+             Convert your .ico to .png with ImageMagick:
+               convert resources/leappcx.ico resources/leappcx.png
+             If the .ico has multiple sizes, ImageMagick picks the largest. -->
+        <file>leappcx.png</file>
+    </qresource>
+</RCC>

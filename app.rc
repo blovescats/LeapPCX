@@ -1,0 +1,5 @@
+// app.rc
+// IDI_ICON1 is the conventional ID for the main application icon.
+// Windows picks this up automatically for the .exe file icon in Explorer
+// and for the taskbar button — no extra code needed.
+IDI_ICON1 ICON "resources/leappcx.ico"

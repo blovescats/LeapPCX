@@ -1,0 +1,1 @@
+This was originally the stub image for the framebuffer in LeapPCX before being replaced by the one in the /subprojects/default-placeholder-framebuffer-img a few days later

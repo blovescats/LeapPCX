@@ -1,0 +1,24 @@
+Open MAME in debug mode with this command:
+"[path to mame toadster172 fork]\mame.exe" -debug
+and when you select a BIOS and cart ROM, the debug window will appear
+
+With the game window focused, use Shift+F3 for hard reset and F5 for pausing/unpausing the emulation
+
+Trace command for no loop compression and regdump of r0 - r5, r13, r17, r18, blink, and status32:
+trace mame_fork_trace.txt,,noloop,{tracelog "%08X %08X %08X %08X %08X %08X %08X %08X %08X %08X %08X\n",r0,r1,r2,r3,r4,r5,r13,r17,r18,r31_BLINK,STATUS32}
+This should match if you go into LeapPCX's start trace menu and disable loop compression and enable regdump, disable PC-only mode, and have Trace Regdump Settings match the registers that MAME is tracing
+
+and use the following command:
+trace off
+to stop the trace.
+
+Use command:
+trace mame_fork_trace.txt,,noloop
+to not trace any registers
+
+Use the following to set a watchpoint to an address in the MAME fork:
+wpset 3C00CB30,4,rw,1,{printf "PC: %08X | Data: %08X\n", pc, wpdata; g}
+
+and use wpclear to clear all watchpoints, or clear a specific watchpoint by also specifying its number
+
+You may notice that a ton of the tools that have to operate on the MAME traces (i.e. strip trace to pc only, split to ??? line chunks, and the trace diff) had to be written as custom Python tooling. Yeah, I hate how few features the MAME debugger actually has
